@@ -208,9 +208,40 @@ def extract_arxiv_doi(s: str) -> str | None:
     return None
 
 
+# arXiv identifier. See https://info.arxiv.org/help/arxiv_identifier.html
+_ARXIV_ID_PATTERN = re.compile(
+    r"^(?:arxiv:|(?:doi:(?://)?)?10\.48550/arxiv\.)?"  # Optional "arXiv:" or DOI prefix
+    r"((?:\d\d(?:0[1-9]|1[0-2])\.\d{4,5}"  # YYMM.number, since April 2007
+    r"|[a-z]+(?:-[a-z]+)?(?:\.[a-z]+(?:-[a-z]+)?)?"  # archive, maybe with a subject class
+    r"/\d\d(?:0[1-9]|1[0-2])\d{3})"  # .../YYMMnumber, before that
+    r"(?:v\d+)?)"  # Optional version
+    r"$",
+    re.IGNORECASE | re.ASCII,
+)
+
+
+def _extract_arxiv_id(s: str) -> str | None:
+    """
+    Returns the arXiv identifier in a bare, "arXiv:"-prefixed or arXiv DOI string,
+    otherwise returns None.
+
+    >>> _extract_arxiv_id("0704.0001")
+    '0704.0001'
+    >>> _extract_arxiv_id("arXiv:hep-th/9901001v2")
+    'hep-th/9901001v2'
+    >>> _extract_arxiv_id("doi:10.48550/arXiv.2202.01037")
+    '2202.01037'
+    >>> _extract_arxiv_id("10.1000/182") is None
+    True
+    """
+    match = _ARXIV_ID_PATTERN.match(s.strip())
+    return match.group(1) if match else None
+
+
 # Add helper functions
 def parse_arxiv_uri(uri: str) -> dict:
-    # Parses a DOI or a full URL into a dict with 'doi' and optionally 'resource'
+    # Parses an arXiv identifier (bare, "arXiv:..." or arXiv DOI) or a full URL into a
+    # dict with 'doi' and optionally 'resource'
     if uri.startswith("http"):
         if uri.startswith("https://arxiv.org/"):
             parts = uri[len("https://arxiv.org/") :].split("/", 1)
@@ -219,7 +250,7 @@ def parse_arxiv_uri(uri: str) -> dict:
         if uri.startswith("https://ar5iv.labs.arxiv.org/html/"):
             doi = uri[len("https://ar5iv.labs.arxiv.org/html/") :]
             return {"resource": "html", "doi": doi}
-    elif doi := extract_doi(uri):
+    elif doi := _extract_arxiv_id(uri):
         return {"doi": doi}
     return None
 
@@ -256,7 +287,8 @@ def arxiv_url(
     Return the URL for the given URI translated to the specified resource.
 
     Args:
-        uri (str): The URI to be parsed ({doi}, https://arxiv.org/{resource}/{doi}, or https://ar5iv.labs.arxiv.org/html/{doi})
+        uri (str): The URI to be parsed: an arXiv identifier (0704.0001, arXiv:0704.0001, or 10.48550/arXiv.0704.0001),
+            https://arxiv.org/{resource}/{doi}, or https://ar5iv.labs.arxiv.org/html/{doi}
         resource (ArxivResource): The desired resource type.
         if_unparsable (Optional[Callable]): Function to call if the URI cannot be parsed.
             If None, it will raise a ValueError.
@@ -264,6 +296,8 @@ def arxiv_url(
     Returns:
         str: The compiled URL for the specified resource.
 
+    >>> arxiv_url('0704.0001')
+    'https://arxiv.org/abs/0704.0001'
     >>> arxiv_url('https://arxiv.org/abs/10.3233', 'pdf')
     'https://arxiv.org/pdf/10.3233'
     >>> arxiv_url('https://arxiv.org/abs/10.3233', 'html')
