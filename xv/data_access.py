@@ -211,11 +211,12 @@ def extract_arxiv_doi(s: str) -> str | None:
 # arXiv identifier. See https://info.arxiv.org/help/arxiv_identifier.html
 _ARXIV_ID_PATTERN = re.compile(
     r"^(?:arxiv:|(?:doi:(?://)?)?10\.48550/arxiv\.)?"  # Optional "arXiv:" or DOI prefix
-    r"((?:\d{4}\.\d{4,5}"  # YYMM.number, since April 2007
-    r"|[a-z-]+(?:\.[a-z]{2})?/\d{7})"  # archive/YYMMnumber, before that
+    r"((?:\d\d(?:0[1-9]|1[0-2])\.\d{4,5}"  # YYMM.number, since April 2007
+    r"|[a-z]+(?:-[a-z]+)?(?:\.[a-z]{2})?"  # archive, with a subject class or not...
+    r"/\d\d(?:0[1-9]|1[0-2])\d{3})"  # .../YYMMnumber, before that
     r"(?:v\d+)?)"  # Optional version
     r"$",
-    re.IGNORECASE,
+    re.IGNORECASE | re.ASCII,
 )
 
 

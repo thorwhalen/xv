@@ -35,7 +35,19 @@ def test_arxiv_url_changes_the_resource_of_a_url():
     assert arxiv_url(html, "abs") == url
 
 
-@pytest.mark.parametrize("uri", ["10.1000/182", "doi:10.1038/nature12373", "10.3233"])
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "10.1000/182",
+        "doi:10.1038/nature12373",
+        "10.3233",
+        "issues/1234567",  # no 34th month
+        "1999.1234",
+        "hep-th/9913001",
+        "-/9901001",
+        "\u0660\u0667\u0660\u0664.\u0660\u0660\u0660\u0661",  # 0704.0001, not in ASCII
+    ],
+)
 def test_what_is_not_on_arxiv_gets_no_arxiv_url(uri):
     assert arxiv_url(uri) == uri
     with pytest.raises(ValueError, match="not arxiv-parsable"):
