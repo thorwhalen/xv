@@ -182,7 +182,8 @@ will tell the user it can’t scan the file and ask the user to confirm the down
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>uri</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The URI to be parsed ({doi}, <a class="reference external" href="https://arxiv.org">https://arxiv.org</a>/{resource}/{doi}, or <a class="reference external" href="https://ar5iv.labs.arxiv.org/html">https://ar5iv.labs.arxiv.org/html</a>/{doi})</p></li>
+<li><p><strong>uri</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – The URI to be parsed: an arXiv identifier (0704.0001, arXiv:0704.0001, or 10.48550/arXiv.0704.0001),
+https://arxiv.org/{resource}/{doi}, or https://ar5iv.labs.arxiv.org/html/{doi}</p></li>
 <li><p><strong>resource</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Literal</span></code></a>[<span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'abs'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'pdf'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'format'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'src'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'cits'</span></span></code></span>, <span class="highlight sphinx_autodoc_typehints-value"><code class="docutils literal notranslate"><span class="s1"><span class="pre">'html'</span></span></code></span>]</span>) – The desired resource type.</p></li>
 <li><p><strong>if_unparsable</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – Function to call if the URI cannot be parsed.
 If None, it will raise a ValueError.</p></li>
@@ -195,12 +196,14 @@ If None, it will raise a ValueError.</p></li>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
 </dd>
 </dl>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'https://arxiv.org/abs/10.3233'</span><span class="p">,</span> <span class="s1">'pdf'</span><span class="p">)</span>
-</span><span data-line="2"><span class="go">'https://arxiv.org/pdf/10.3233'</span>
-</span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'https://arxiv.org/abs/10.3233'</span><span class="p">,</span> <span class="s1">'html'</span><span class="p">)</span>
-</span><span data-line="4"><span class="go">'https://ar5iv.labs.arxiv.org/html/10.3233'</span>
-</span><span data-line="5"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'10.3233'</span><span class="p">,</span> <span class="s1">'abs'</span><span class="p">)</span>
-</span><span data-line="6"><span class="go">'10.3233'</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'0704.0001'</span><span class="p">)</span>
+</span><span data-line="2"><span class="go">'https://arxiv.org/abs/0704.0001'</span>
+</span><span data-line="3"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'https://arxiv.org/abs/10.3233'</span><span class="p">,</span> <span class="s1">'pdf'</span><span class="p">)</span>
+</span><span data-line="4"><span class="go">'https://arxiv.org/pdf/10.3233'</span>
+</span><span data-line="5"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'https://arxiv.org/abs/10.3233'</span><span class="p">,</span> <span class="s1">'html'</span><span class="p">)</span>
+</span><span data-line="6"><span class="go">'https://ar5iv.labs.arxiv.org/html/10.3233'</span>
+</span><span data-line="7"><span class="gp">&gt;&gt;&gt; </span><span class="n">arxiv_url</span><span class="p">(</span><span class="s1">'10.3233'</span><span class="p">,</span> <span class="s1">'abs'</span><span class="p">)</span>
+</span><span data-line="8"><span class="go">'10.3233'</span>
 </span></pre></div>
 </div>
 </dd></dl>
@@ -312,7 +315,7 @@ otherwise returns None. Supports strings of the form:</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=fd825880"></script>
+      <script src="../_static/documentation_options.js?v=59fadc99"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

@@ -42,7 +42,8 @@ g[urls['abstracts']] = Path('ABSTRACTS_DATA_LOCAL_FILEPATH').read_bytes()
 Return the URL for the given URI translated to the specified resource.
 
 * **Parameters:**
-  * **uri** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – The URI to be parsed ({doi}, [https://arxiv.org](https://arxiv.org)/{resource}/{doi}, or [https://ar5iv.labs.arxiv.org/html](https://ar5iv.labs.arxiv.org/html)/{doi})
+  * **uri** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – The URI to be parsed: an arXiv identifier (0704.0001, arXiv:0704.0001, or 10.48550/arXiv.0704.0001),
+    https://arxiv.org/{resource}/{doi}, or https://ar5iv.labs.arxiv.org/html/{doi}
   * **resource** ([`Literal`](https://docs.python.org/3/library/typing.html#typing.Literal)[`'abs'`, `'pdf'`, `'format'`, `'src'`, `'cits'`, `'html'`]) – The desired resource type.
   * **if_unparsable** ([`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) | [`None`](https://docs.python.org/3/builtins/constants.html#None)) – Function to call if the URI cannot be parsed.
     If None, it will raise a ValueError.
@@ -52,6 +53,8 @@ Return the URL for the given URI translated to the specified resource.
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
 ```pycon
+>>> arxiv_url('0704.0001')
+'https://arxiv.org/abs/0704.0001'
 >>> arxiv_url('https://arxiv.org/abs/10.3233', 'pdf')
 'https://arxiv.org/pdf/10.3233'
 >>> arxiv_url('https://arxiv.org/abs/10.3233', 'html')

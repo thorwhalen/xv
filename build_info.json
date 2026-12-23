@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T07:29:09Z",
+  "built_at": "2026-12-23T21:08:04Z",
   "package": {
     "name": "xv",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "display_name": "xv",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "01d39a2691ffd3bf54713a1b3db4269b045f9a93",
-    "short_commit": "01d39a2",
+    "commit": "0843a71dfae1f79902d1bf80a901337bf95c576b",
+    "short_commit": "0843a71",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/xv",
-    "commit_url": "https://github.com/thorwhalen/xv/commit/01d39a2691ffd3bf54713a1b3db4269b045f9a93",
+    "commit_url": "https://github.com/thorwhalen/xv/commit/0843a71dfae1f79902d1bf80a901337bf95c576b",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/xv",
-    "sha": "01d39a2691ffd3bf54713a1b3db4269b045f9a93",
+    "sha": "0843a71dfae1f79902d1bf80a901337bf95c576b",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45131223408",
-    "run_url": "https://github.com/thorwhalen/xv/actions/runs/45131223408",
+    "run_id": "51438128973",
+    "run_url": "https://github.com/thorwhalen/xv/actions/runs/51438128973",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.24",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,11 +60,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.4",
+    "latest": "0.1.5",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/xv && cd xv\ngit checkout 01d39a2691ffd3bf54713a1b3db4269b045f9a93\npip install \"epythet==0.2.24\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/xv && cd xv\ngit checkout 0843a71dfae1f79902d1bf80a901337bf95c576b\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,
