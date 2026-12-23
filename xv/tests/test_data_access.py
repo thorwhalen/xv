@@ -15,6 +15,7 @@ from xv.data_access import arxiv_url
         ("arxiv:2202.01037v3", "2202.01037v3"),
         ("hep-th/9901001", "hep-th/9901001"),
         ("arXiv:math.GT/0309136", "math.GT/0309136"),
+        ("cond-mat.str-el/0309136", "cond-mat.str-el/0309136"),
         ("10.48550/arXiv.2202.01037", "2202.01037"),
         ("doi:10.48550/arXiv.2202.01037", "2202.01037"),
         ("doi://10.48550/arxiv.hep-th/9901001", "hep-th/9901001"),

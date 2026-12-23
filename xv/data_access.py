@@ -212,7 +212,7 @@ def extract_arxiv_doi(s: str) -> str | None:
 _ARXIV_ID_PATTERN = re.compile(
     r"^(?:arxiv:|(?:doi:(?://)?)?10\.48550/arxiv\.)?"  # Optional "arXiv:" or DOI prefix
     r"((?:\d\d(?:0[1-9]|1[0-2])\.\d{4,5}"  # YYMM.number, since April 2007
-    r"|[a-z]+(?:-[a-z]+)?(?:\.[a-z]{2})?"  # archive, with a subject class or not...
+    r"|[a-z]+(?:-[a-z]+)?(?:\.[a-z]+(?:-[a-z]+)?)?"  # archive, maybe with a subject class
     r"/\d\d(?:0[1-9]|1[0-2])\d{3})"  # .../YYMMnumber, before that
     r"(?:v\d+)?)"  # Optional version
     r"$",
